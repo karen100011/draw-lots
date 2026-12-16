@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 開運大吉｜かずまの台湾おみくじ</title>
+<meta name="claude:search" content="台湾の廟で行う擲筊（ポエ）と、おみくじを体験できる日本語メインの運勢占いアプリ。願い事を選び、筊杯を投げ、籤筒から2027年の籤を引くと、運勢・ラッキーアイテム・PNG保存ができる。朱赤と金色の廟風デザイン。">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== 基本設定 ===== */
+:root{--r:#b3121b;--d:#3b060a;--g:#e8c26a;--c:#f6ecd6;--m:#cdb98f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(ellipse at 50% 0,#7a0f16,#3b060a 55%,#1d0204) fixed;color:var(--c);font-family:'Shippori Mincho','Noto Serif TC',serif;min-height:100vh;overflow-x:hidden;line-height:1.7}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:5}
+.zh{font-family:'Noto Serif TC',serif;font-size:.82em;color:var(--m)}
+/* 提灯 */
+.ln{position:fixed;top:-8px;width:54px;height:68px;border-radius:50%/46%;background:radial-gradient(circle at 50% 40%,#ff6a52,#b3121b 70%);box-shadow:0 0 30px rgba(255,80,50,.5);transform-origin:50% -34px;animation:sw 4s ease-in-out infinite alternate;z-index:1;display:flex;align-items:center;justify-content:center;color:var(--g);font-weight:800;font-size:22px;border-top:5px solid var(--g);border-bottom:5px solid var(--g)}
+.ln::after{content:"";position:absolute;bottom:-26px;width:3px;height:20px;background:var(--g);box-shadow:-6px 2px 0 var(--g),6px 2px 0 var(--g)}
+@keyframes sw{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+/* 廟のシルエット */
+#temple{position:fixed;bottom:0;left:0;width:100%;height:120px;z-index:0;opacity:.55}
+/* 画面 */
+.scr{display:none;min-height:100svh;padding:90px 18px 110px;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:2}
+.scr.on{display:flex;animation:in .7s ease}
+@keyframes in{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+h1{font-size:clamp(46px,13vw,92px);font-weight:800;line-height:1.05;color:var(--g);text-shadow:0 0 30px rgba(232,194,106,.5),0 3px 0 #6b0a10;letter-spacing:.04em}
+h2{font-size:clamp(22px,5.5vw,34px);color:var(--g);margin-bottom:6px}
+.panel{border:2px solid var(--g);outline:1px solid rgba(232,194,106,.4);outline-offset:5px;border-radius:14px;background:rgba(40,4,8,.62);padding:22px;width:min(560px,100%);margin:14px auto}
+.btn{background:linear-gradient(#d4202b,#8e0c14);color:var(--c);border:1.5px solid var(--g);padding:14px 34px;border-radius:40px;font:700 18px 'Shippori Mincho',serif;cursor:pointer;box-shadow:0 4px 0 #5a070c,0 0 24px rgba(232,194,106,.3);margin:10px 6px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(2px)}.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,.chip:focus-visible,#snd:focus-visible,.tubew:focus-visible{outline:3px solid var(--g);outline-offset:3px}
+#snd{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:20;background:rgba(40,4,8,.8);color:var(--c);border:1.5px solid var(--g);border-radius:30px;padding:8px 14px;font:600 14px 'Shippori Mincho',serif;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:16px 0}
+.chip{background:rgba(255,255,255,.06);border:1.5px solid var(--m);color:var(--c);border-radius:12px;padding:10px 16px;font:600 17px 'Shippori Mincho',serif;cursor:pointer;min-width:120px}
+.chip.sel{background:linear-gradient(#d4202b,#8e0c14);border-color:var(--g);box-shadow:0 0 18px rgba(232,194,106,.6)}
+.chip small{display:block;font:500 12px 'Noto Serif TC',serif;color:var(--m)}
+/* 筊杯 */
+.stage{position:relative;width:min(340px,92vw);height:300px;perspective:800px;margin:10px auto}
+.jb{position:absolute;bottom:50px;width:96px;height:52px;transform-style:preserve-3d;transform:translateY(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg)}
+.jb .f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:48px 48px 8px 8px/52px 52px 8px 8px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#f9d98a;box-shadow:inset 0 -6px 10px rgba(0,0,0,.4)}
+.jb .r{background:radial-gradient(ellipse at 40% 25%,#ff6a52,#c4161f 45%,#6b0a10);border:2px solid #4a0509}
+.jb .p{background:linear-gradient(#a50f17,#7a0b11);border:2px solid #4a0509;transform:rotateY(180deg);color:#e0b86a}
+.shadow{position:absolute;bottom:34px;width:110px;height:14px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(4px)}
+.res{min-height:150px}
+.big{font-size:clamp(28px,8vw,44px);font-weight:800;color:var(--g)}
+.cnt{color:var(--m);margin-top:4px}
+.glow{animation:gl 1.2s ease 2}
+@keyframes gl{50%{box-shadow:0 0 60px 20px rgba(255,215,100,.8)}}
+.face{font-size:60px;animation:bob .8s ease infinite alternate}
+@keyframes bob{to{transform:translateY(-8px) rotate(6deg)}}
+/* 籤筒 */
+.tubew{position:relative;width:170px;height:320px;margin:10px auto;cursor:pointer;transform-origin:50% 100%}
+.tubew.shake{animation:shk .18s ease-in-out 7}
+@keyframes shk{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+.tube{position:absolute;bottom:0;left:0;width:170px;height:180px;background:linear-gradient(90deg,#5a070c,#c4161f 40%,#8e0c14 80%,#5a070c);border:2px solid var(--g);border-radius:10px 10px 28px 28px;z-index:3;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:800;color:var(--g)}
+.st{position:absolute;bottom:150px;width:15px;height:150px;background:linear-gradient(90deg,#f3d27a,#b88a2e);border-radius:3px;z-index:2;transform-origin:50% 100%}
+/* 籤カード */
+.fcard{width:min(380px,94vw);margin:14px auto;padding:26px 20px;border:4px double var(--ac,#e8c26a);border-radius:14px;background:linear-gradient(160deg,#fbf1d6,#ecd9a8);color:#3b060a;box-shadow:0 0 40px var(--ac,#e8c26a);position:relative}
+.fcard .rk{font-size:clamp(70px,22vw,110px);font-weight:800;line-height:1;color:var(--ac2,#b3121b)}
+.fcard .orn{letter-spacing:.5em;color:var(--ac2,#b3121b);font-size:14px;margin:6px 0}
+.fcard .zh{color:#6a4a2a}
+.fcard.rev{animation:rev 1s cubic-bezier(.2,1.4,.4,1)}
+@keyframes rev{from{transform:scale(.2) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+/* 運勢 */
+.row{text-align:left;padding:12px 0;border-bottom:1px solid rgba(232,194,106,.25)}
+.row.hl{background:rgba(232,194,106,.12);border-radius:8px;padding:12px 8px}
+.row .hd{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--g);font-size:18px}
+.row .hd b{margin-left:auto;font-size:22px}
+.bar{height:10px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d4202b,#f3d27a);transition:width 1.4s ease}
+.lk{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lk div{border:1px solid rgba(232,194,106,.5);border-radius:10px;padding:10px;background:rgba(255,255,255,.05)}
+.lk div:nth-child(5){grid-column:1/-1}
+.lk small{display:block;color:var(--m)}.lk b{font-size:20px;color:var(--g)}
+.hint{color:var(--m);font-size:15px;max-width:480px}
+@media(max-width:520px){.ln{width:40px;height:52px;font-size:16px}.lk{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<svg id="temple" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#1d0204" d="M0 120V96h320l30-14c60-8 110-30 150-30l40-14 40 14c40 0 90 22 150 30l30 14h440v24z"/><path fill="#2a0508" d="M430 120V80h340v40zM520 52h160l20 28H500z"/></svg>
+<div class="ln" style="left:3%">福</div><div class="ln" style="left:22%;transform-origin:50% -34px;animation-delay:-1.4s;top:-24px;opacity:.9">吉</div>
+<div class="ln" style="right:22%;animation-delay:-2.2s;top:-24px;opacity:.9">運</div><div class="ln" style="right:3%;animation-delay:-.7s">財</div>
+<button id="snd" aria-pressed="false">🔇 音：OFF</button>
+
+<!-- ===== 首頁 ===== -->
+<section class="scr on" id="home">
+  <div style="font-size:15px;letter-spacing:.4em;color:var(--g)">TAIWAN FORTUNE EXPERIENCE</div>
+  <h1>2027<br>開運大吉</h1>
+  <div style="font-size:clamp(22px,6vw,32px);font-weight:700;margin:8px 0">かずまの台湾おみくじ</div>
+  <p>台湾の伝統的な占いを体験してみよう！<br><span class="zh">一起體驗台灣傳統的求籤文化吧！</span></p>
+  <div class="stage" style="height:190px" id="hj"><div class="jb" style="left:22%;bottom:60px;animation:bob 1.6s ease infinite alternate"><div class="f r">陰</div><div class="f p">陽</div></div><div class="jb" style="left:54%;bottom:60px;transform:rotateY(180deg);animation:bob 1.6s .4s ease infinite alternate"><div class="f r">陰</div><div class="f p">陽</div></div><div class="shadow" style="left:15%"></div><div class="shadow" style="left:50%"></div></div>
+  <button class="btn" id="start">体験をはじめる <span class="zh">開始體驗</span></button>
+  <p class="hint">右上のボタンで音を出せます（初期設定はミュート）<br><span class="zh">右上角可開啟音效（預設靜音）</span></p>
+</section>
+
+<!-- ===== 第一階段：許願 ===== -->
+<section class="scr" id="wish">
+  <h2>まずは心の中で願い事をしてみてね。</h2>
+  <p class="zh">請先在心中默默許下一個願望。</p>
+  <div class="panel">
+    <div style="font-size:54px">🏮 🙏 🏮</div>
+    <p>気になる運勢をひとつ選んでください。<br><span class="zh">請選擇你最想問的運勢。</span></p>
+    <div class="chips" id="chips"></div>
+    <button class="btn" id="towish">願いを込めた <span class="zh">許願完成，去擲筊</span></button>
+  </div>
+</section>
+
+<!-- ===== 第二階段：擲筊 ===== -->
+<section class="scr" id="cast">
+  <h2>筊杯を投げて、神様に聞いてみよう</h2>
+  <p class="zh">擲筊問神明：「可以抽籤了嗎？」</p>
+  <div class="stage" id="stage">
+    <div class="jb" id="j0" style="left:20%"><div class="f r">陰</div><div class="f p">陽</div></div>
+    <div class="jb" id="j1" style="left:55%"><div class="f r">陰</div><div class="f p">陽</div></div>
+    <div class="shadow" style="left:14%"></div><div class="shadow" style="left:50%"></div>
+  </div>
+  <div class="panel res" id="res">
+    <div class="big">?</div>
+    <p>一正一反（聖筊）が出たら、神様の許可がもらえます。<br><span class="zh">出現一正一反（聖筊）才代表神明允許。</span></p>
+  </div>
+  <div class="cnt" id="cnt">投げた回数 0 / 7 <span class="zh">已擲筊次數</span></div>
+  <div><button class="btn" id="throw">筊杯を投げる <span class="zh">擲筊</span></button><button class="btn" id="next" style="display:none">おみくじを引く <span class="zh">去抽籤</span></button></div>
+</section>
+
+<!-- ===== 第三階段：抽籤 ===== -->
+<section class="scr" id="draw">
+  <h2 id="dt">籤筒をタップして、おみくじを引こう</h2>
+  <p class="zh" id="dz">點擊籤筒，抽出 2027 年的幸運籤。</p>
+  <div class="tubew" id="tube" tabindex="0" role="button" aria-label="籤筒"><div class="tube">籤</div></div>
+  <div id="card" style="display:none"></div>
+  <button class="btn" id="toread" style="display:none">運勢を見る <span class="zh">看詳細運勢</span></button>
+</section>
+
+<!-- ===== 第四階段：運勢解析 ===== -->
+<section class="scr" id="read">
+  <h2>2027年 かずまの運勢</h2><p class="zh">2027 年專屬運勢解析</p>
+  <div class="panel" id="rows"></div>
+  <button class="btn" id="tolucky">ラッキーアイテムへ <span class="zh">看幸運物</span></button>
+</section>
+
+<!-- ===== 第五階段：幸運物 ===== -->
+<section class="scr" id="lucky">
+  <h2>かずまだけのラッキーアイテム</h2><p class="zh">專屬幸運物</p>
+  <div class="panel"><div class="lk" id="lk"></div></div>
+  <div class="panel"><p id="bl"></p><p class="zh" id="blz"></p></div>
+  <button class="btn" id="toend">最後のメッセージへ <span class="zh">最後的祝福</span></button>
+</section>
+
+<!-- ===== 結尾 ===== -->
+<section class="scr" id="end">
+  <h1 style="font-size:clamp(28px,8vw,52px)">2027年も<br>素敵な一年になりますように！</h1>
+  <p style="font-size:clamp(20px,5vw,28px);color:var(--g);margin-top:10px">台湾から幸運を送ります！♡</p>
+  <p class="zh">從台灣送上滿滿的好運！</p>
+  <div id="mini"></div>
+  <div><button class="btn" id="again">もう一度占う <span class="zh">重新抽籤</span></button><button class="btn" id="save">おみくじを保存する <span class="zh">儲存籤詩</span></button></div>
+</section>
+
+<script>
+/* ===== 共通ユーティリティ ===== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,pick=a=>a[rnd(0,a.length-1)];
+const NAME='かずま',RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const S={wish:'all',tries:0,max:7,streak:0,busy:false,F:null};
+const go=id=>{$$('.scr').forEach(e=>e.classList.toggle('on',e.id===id));scrollTo(0,0);FW=id==='end'};
+
+/* ===== 音響（WebAudio で合成・初期ミュート） ===== */
+let snd=false,AC,bg;
+const ac=()=>{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC};
+function tone(f,d,t='sine',v=.15,at=0){if(!snd)return;const c=ac(),o=c.createOscillator(),g=c.createGain(),s=c.currentTime+at;o.type=t;o.frequency.setValueAtTime(f,s);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(c.destination);o.start(s);o.stop(s+d+.02)}
+const knock=(at=0)=>{tone(260,.1,'triangle',.35,at);tone(120,.14,'sine',.35,at)};
+const shakeSnd=()=>{for(let i=0;i<14;i++)tone(500+rnd(0,500),.05,'square',.05,i*.09)};
+const shengSnd=()=>{tone(1320,.7,'sine',.18);tone(1760,.8,'sine',.12,.12)};
+const bigSnd=()=>[523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,.5,'triangle',.16,i*.11));
+$('#snd').onclick=function(){snd=!snd;this.textContent=snd?'🔊 音：ON':'🔇 音：OFF';this.setAttribute('aria-pressed',snd);
+  if(snd){ac();const sc=[262,294,330,392,440,523];bg=setInterval(()=>tone(pick(sc),1.4,'sine',.05),700)}else clearInterval(bg)};
+
+/* ===== 金粉・花火 ===== */
+const cv=$('#fx'),cx=cv.getContext('2d');let P=[],FW=false,ft=0,dust=0;
+const rs=()=>{cv.width=innerWidth;cv.height=innerHeight};addEventListener('resize',rs);rs();
+function burst(x,y){const h=rnd(25,55);for(let i=0;i<64;i++){const a=Math.PI*2*i/64,s=1.5+Math.random()*3.5;P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:80,m:80,g:.04,c:`hsl(${h},95%,65%)`,r:2})}}
+(function loop(){cx.clearRect(0,0,cv.width,cv.height);
+  while(!RM&&dust<45){dust++;P.push({dust:1,x:Math.random()*cv.width,y:-5,vx:(Math.random()-.5)*.6,vy:.6+Math.random()*1.3,l:1e9,m:1,g:0,c:'#f3d27a',r:1+Math.random()*2})}
+  if(FW&&!RM&&++ft%45===0)burst(rnd(60,cv.width-60),rnd(60,cv.height*.5));
+  P=P.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.l--;cx.globalAlpha=Math.max(0,p.l/p.m);cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill();
+    if(p.dust&&p.y>cv.height+8){dust--;return false}return p.dust||p.l>0});
+  cx.globalAlpha=1;requestAnimationFrame(loop)})();
+
+/* ===== データ ===== */
+const CATS=[['all','総合運','綜合運勢','⛩️'],['work','仕事運','工作運','💼'],['money','金運','金錢運','💰'],['health','健康運','健康運','🍀'],['love','恋愛運','戀愛運','💕'],['trip','旅行運','旅行運','✈️']];
+const RANKS=[
+ {k:'大吉',w:16,lo:84,hi:98,ac:'#ffd54a',ac2:'#b3121b',o:'✿ ✿ ✿ ✿ ✿',p:['春風に　幸せの花　咲きほこり　願いはすべて　実る年なり','春風吹拂，幸福之花盛開，願望都將在今年實現。']},
+ {k:'中吉',w:22,lo:72,hi:88,ac:'#f0a53a',ac2:'#a5340f',o:'❀ ❀ ❀ ❀',p:['歩むほど　道は明るく　広がりて　仲間の笑顔　力となる','越是前行道路越明亮，夥伴的笑容成為你的力量。']},
+ {k:'小吉',w:22,lo:62,hi:78,ac:'#e8c26a',ac2:'#8a4a10',o:'· ❁ ·',p:['小さくも　確かな光　胸にあり　焦らず進め　花は咲くなり','雖小卻確實的光芒在心中，不急著前進，花終會綻放。']},
+ {k:'吉',w:20,lo:55,hi:72,ac:'#d9b36a',ac2:'#7a2a1a',o:'◇ ◇ ◇',p:['穏やかな　日々に宿れる　福の神　感謝を忘れず　笑み絶やさずに','福神寄宿於平靜的日子裡，心懷感謝，笑容不斷。']},
+ {k:'末吉',w:14,lo:45,hi:62,ac:'#b9a77a',ac2:'#5a3a2a',o:'~ ~ ~',p:['今はただ　根を張る時ぞ　春を待て　やがて大きな　花開くなり','現在是扎根的時候，靜待春天，終將大放異彩。']},
+ {k:'凶',w:6,lo:30,hi:48,ac:'#7d8aa8',ac2:'#2c3a5a',o:'☁ ☁ ☁',p:['雨の後　虹は必ず　かかるもの　慎み深く　進めば吉に','雨後必有彩虹，謹慎前行就會轉為吉。']}];
+const T={
+ all:[["今年は大きな追い風！自信を持って進めば、すべてがうまく回り出します。","今年有強勁順風！自信前行，一切都會順利運轉。"],["穏やかに前進できる一年。小さな積み重ねが大きな実りになります。","平穩前進的一年，小小累積會結出大果實。"],["焦らず一歩ずつ。立ち止まる時間も、次の力になります。","別著急，一步一步來，停下的時間也會成為下一步的力量。"]],
+ work:[["新しい挑戦が評価されそう。思い切って手を挙げてみて！","新挑戰有望獲得肯定，大膽舉手吧！"],["コツコツ努力が信頼につながります。仲間との協力が鍵。","踏實努力會換來信任，與夥伴合作是關鍵。"],["無理は禁物。優先順位を整理すれば、道が開けます。","切勿勉強，整理優先順序就會柳暗花明。"]],
+ money:[["思わぬ臨時収入の予感。ご褒美の買い物も楽しめそう。","預感有意外收入，也能開心犒賞自己。"],["収支は安定。計画的に使えば、ゆとりが生まれます。","收支穩定，有計畫地花用就會寬裕。"],["衝動買いに注意。まずは貯金の習慣づくりから。","小心衝動購物，先從養成儲蓄習慣開始。"]],
+ health:[["心も体も元気いっぱい！新しい運動を始めるのにぴったり。","身心都充滿活力！很適合開始新的運動。"],["おおむね良好。睡眠と温かい食事を大切にして。","大致良好，請重視睡眠與溫熱飲食。"],["疲れがたまりやすい時期。早めの休息を心がけて。","容易累積疲勞，請提早休息。"]],
+ love:[["素敵な出会いやときめきが待っています。笑顔が最大の魅力！","美好邂逅與心動正在等待，笑容是最大魅力！"],["ゆっくり育つ縁。素直な気持ちを言葉にしてみて。","緣分慢慢成長，試著把真心話說出口。"],["今は自分磨きの時。焦らなければ、良い縁は後からついてきます。","現在是充實自己的時期，不急，好緣分自然跟上。"]],
+ trip:[["旅先で素敵な発見が！台湾にもぜひまた遊びに来てね。","旅途中有美好發現！也請再來台灣玩。"],["計画通りに楽しめる旅。近場の小旅行も吉。","能照計畫盡興的旅行，近郊小旅行也吉。"],["忘れ物や時間に余裕を。ゆったり計画が吉。","留意遺失物品與時間，寬鬆行程為佳。"]]};
+const L={color:['朱赤|朱紅色','金色|金色','若草色|嫩草綠','桜色|櫻花粉','空色|天空藍'],item:['小さなお守り|小護身符','赤い財布|紅色錢包','手帳|手帳','提灯のキーホルダー|燈籠鑰匙圈','温かいマフラー|溫暖圍巾'],food:['タピオカミルクティー|珍珠奶茶','小籠包|小籠包','鹽酥鶏|鹽酥雞','マンゴーかき氷|芒果冰','パイナップルケーキ|鳳梨酥'],spot:['九份|九份','台南の古い街並み|台南老街','日月潭|日月潭','龍山寺|龍山寺','夜市|夜市']};
+
+/* ===== 画面遷移 ===== */
+$('#start').onclick=()=>{go('wish')};
+const chipData=[['work','仕事運','工作運'],['money','金運','金錢運'],['health','健康運','健康運'],['love','恋愛運','戀愛運'],['trip','旅行運','旅行運'],['all','すべての運勢','全部運勢']];
+$('#chips').innerHTML=chipData.map(c=>`<button class="chip${c[0]==='all'?' sel':''}" data-k="${c[0]}">${c[1]}<small>${c[2]}</small></button>`).join('');
+$$('.chip').forEach(b=>b.onclick=()=>{S.wish=b.dataset.k;$$('.chip').forEach(x=>x.classList.toggle('sel',x===b))});
+$('#towish').onclick=()=>{S.tries=0;S.streak=0;resetCast();go('cast')};
+
+/* ===== 擲筊（陰=凸面 / 陽=平面） =====
+   聖筊：一平一凸　笑筊：兩個平面（陽陽）　陰筊：兩個凸面（陰陰） */
+const J=[$('#j0'),$('#j1')],tf=(y,x,ry,z)=>`translateY(${y}px) rotateX(${x}deg) rotateY(${ry}deg) rotateZ(${z}deg)`;
+const MSG={
+ sheng:['聖筊（しょうはい）','神様が「いいよ」と頷いています！願いは受け取ってもらえました。','聖筊：一平一凸，神明允許、肯定你的願望。'],
+ xiao:['笑筊（わらいしょう）','両方とも平らな面。神様はにっこり笑って、答えを保留中。','笑筊：兩個平面朝上，神明笑而不答，請再問一次。'],
+ yin:['陰筊（いんしょう）','両方とも丸い面。神様は「今はまだ」と言っています。','陰筊：兩個凸面朝上，神明否定，請調整心情再問。']};
+const WAIT=['神様はまだ考え中みたい！もう一度！|神明好像還在思考，再試一次吧！','焦らずに、深呼吸してもう一度。|別急，深呼吸後再擲一次。','願い事をもう一度心の中で唱えてみて。|在心中再默念一次願望吧。'];
+function resetCast(){J.forEach(j=>{j.getAnimations().forEach(a=>a.cancel());j.style.transform=tf(0,0,0,0)});
+  $('#res').innerHTML='<div class="big">?</div><p>一正一反（聖筊）が出たら、神様の許可がもらえます。<br><span class="zh">出現一正一反（聖筊）才代表神明允許。</span></p>';
+  $('#cnt').innerHTML=`投げた回数 0 / ${S.max} <span class="zh">已擲筊次數</span>`;$('#throw').style.display='';$('#next').style.display='none';$('#throw').disabled=false}
+$('#throw').onclick=()=>{
+  if(S.busy)return;S.busy=true;$('#throw').disabled=true;S.tries++;
+  const flat=J.map(()=>Math.random()<.5),n=flat.filter(Boolean).length;
+  const type=n===1?'sheng':n===2?'xiao':'yin';
+  $('#res').innerHTML='<div class="big">…</div><p>神様に問いかけ中 <span class="zh">向神明請示中</span></p>';
+  $('#cnt').innerHTML=`投げた回数 ${S.tries} / ${S.max} <span class="zh">已擲筊次數</span>`;
+  const dur=RM?200:1800;
+  [0,1].forEach(i=>{const rz=(i?1:-1)*rnd(10,35),ry=rnd(3,4)*360+(flat[i]?180:0),d=i?60:0;
+    knock(.05+d/1000);
+    J[i].animate([{transform:tf(-190,540,ry*.4,rz*2),offset:.4},{transform:tf(0,720,ry*.8,rz),offset:.66},{transform:tf(-38,720,ry*.9,rz),offset:.78},{transform:tf(0,720,ry,rz),offset:.9},{transform:tf(-8,720,ry,rz),offset:.95},{transform:tf(0,720,ry,rz)}],{duration:dur+d,easing:'ease-out',fill:'forwards'}).onfinish=function(){J[i].style.transform=tf(0,720,ry,rz);this.cancel()};
+    [.72,.86,.94].forEach(t=>knock(t*dur/1000+d/1000));});
+  setTimeout(()=>{show(type)},dur+120)};
+function show(type){
+  const m=MSG[type];let h=`<div class="big">${m[0]}</div><p>${m[1]}</p><p class="zh">${m[2]}</p>`;
+  if(type==='sheng'){S.streak=0;shengSnd();h+='<p style="color:var(--g)">✨ 金色の光に包まれました ✨</p>';$('#res').classList.add('glow');burst(innerWidth/2,innerHeight*.35);burst(innerWidth*.3,innerHeight*.3);
+    $('#throw').style.display='none';$('#next').style.display=''}
+  else{S.streak++;const w=WAIT[(S.streak-1)%3].split('|');
+    h+=(type==='xiao'?'<div class="face">😄</div>':'<div class="face">🌙</div>')+`<p>${w[0]}<br><span class="zh">${w[1]}</span></p>`;
+    if(S.tries>=S.max){h+='<p>少し休んで、願い事を選び直してみましょう。<br><span class="zh">稍作休息，重新許願再來一次吧。</span></p>';$('#throw').style.display='none';
+      h+='<button class="btn" onclick="go(\'wish\')">願い事からやり直す <span class="zh">重新許願</span></button>'}}
+  $('#res').innerHTML=h;setTimeout(()=>$('#res').classList.remove('glow'),2600);S.busy=false;$('#throw').disabled=false}
+$('#next').onclick=()=>{$('#tube').style.display='';$('#card').style.display='none';$('#toread').style.display='none';$('#dt').textContent='籤筒をタップして、おみくじを引こう';
+  $$('.st').forEach(e=>e.remove());for(let i=0;i<9;i++){const s=document.createElement('div');s.className='st';s.style.left=(18+i*15)+'px';s.style.transform=`rotate(${(i-4)*4}deg)`;$('#tube').appendChild(s)}go('draw')};
+
+/* ===== 籤の生成（総合は各運の平均で一貫性を保つ） ===== */
+function makeFortune(){
+  let t=rnd(1,100),rk=RANKS[0],acc=0;for(const r of RANKS){acc+=r.w;if(t<=acc){rk=r;break}}
+  const base=rnd(rk.lo,rk.hi),sc={};
+  CATS.slice(1).forEach(c=>sc[c[0]]=Math.max(10,Math.min(100,base+rnd(-9,9)+(S.wish===c[0]?8:0))));
+  sc.all=Math.round(Object.values(sc).reduce((a,b)=>a+b,0)/5);
+  const tx={};CATS.forEach(c=>{const s=sc[c[0]];tx[c[0]]=T[c[0]][s>=75?0:s>=55?1:2]});
+  const lk={};['color','item','food','spot'].forEach(k=>lk[k]=pick(L[k]).split('|'));lk.num=rnd(1,99);
+  const it=lk.item,fd=lk.food;
+  return {rk,sc,tx,lk,bl:[`2027年が${NAME}にとって素敵な一年になりますように！${it[0]}をお守りに、${fd[0]}を食べて笑顔いっぱいの一年を。`,`希望 2027 年對${NAME}來說是非常美好的一年！帶著${it[1]}當護身符，吃${fd[1]}，笑容滿滿過一年。`]}}
+function cardHTML(F,cls){const r=F.rk;return `<div class="fcard ${cls||''}" style="--ac:${r.ac};--ac2:${r.ac2}"><div class="orn">${r.o}</div><div style="font-size:14px">2027 ${NAME}のおみくじ</div><div class="rk">${r.k}</div><div class="orn">${r.o}</div><p style="font-size:19px;font-weight:700;margin-top:8px">${r.p[0]}</p><p class="zh">${r.p[1]}</p></div>`}
+$('#tube').onclick=$('#tube').onkeydown=function(e){
+  if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;if(S.busy)return;S.busy=true;
+  const t=$('#tube');t.classList.add('shake');shakeSnd();
+  setTimeout(()=>{t.classList.remove('shake');S.F=makeFortune();
+    const st=$$('.st')[4];st.animate([{transform:st.style.transform+' translateY(0)'},{transform:'rotate(0deg) translateY(-210px) scale(1.15)'}],{duration:RM?10:900,fill:'forwards',easing:'ease-out'});
+    $('#dt').textContent='一本、出てきました！';$('#dz').textContent='一支籤飛出來了！';
+    setTimeout(()=>{t.style.display='none';$('#card').innerHTML=cardHTML(S.F,'rev');$('#card').style.display='';$('#toread').style.display='';
+      if(S.F.rk.k==='大吉'){bigSnd();[.3,.5,.7].forEach(x=>burst(innerWidth*x,innerHeight*.3))}else shengSnd();S.busy=false},RM?20:1000)},RM?50:1300)};
+$('#toread').onclick=()=>{const F=S.F;
+  $('#rows').innerHTML=CATS.map(c=>`<div class="row${S.wish===c[0]?' hl':''}"><div class="hd"><span>${c[3]}</span>${c[1]} <span class="zh">${c[2]}</span>${S.wish===c[0]?'<span class="zh" style="color:var(--g)">★願い事</span>':''}<b>${F.sc[c[0]]}</b></div><div class="bar"><i data-w="${F.sc[c[0]]}"></i></div><div>${F.tx[c[0]][0]}</div><div class="zh">${F.tx[c[0]][1]}</div></div>`).join('');
+  go('read');setTimeout(()=>$$('.bar i').forEach(i=>i.style.width=i.dataset.w+'%'),200)};
+$('#tolucky').onclick=()=>{const l=S.F.lk;
+  $('#lk').innerHTML=[['ラッキーカラー','幸運顏色',l.color],['ラッキーアイテム','幸運物',l.item],['ラッキーナンバー','幸運數字',[l.num,l.num]],['ラッキーフード','幸運食物',l.food],['ラッキースポット','幸運地點',l.spot]].map(x=>`<div><small>${x[0]} <span class="zh">${x[1]}</span></small><b>${x[2][0]}</b><div class="zh">${x[2][1]}</div></div>`).join('');
+  $('#bl').textContent=S.F.bl[0];$('#blz').textContent=S.F.bl[1];go('lucky')};
+$('#toend').onclick=()=>{$('#mini').innerHTML=cardHTML(S.F);go('end');bigSnd();[.25,.5,.75].forEach(x=>burst(innerWidth*x,innerHeight*.3))};
+$('#again').onclick=()=>{S.tries=0;S.streak=0;S.busy=false;resetCast();go('wish')};
+
+/* ===== PNG 保存 ===== */
+function wrap(c,t,x,y,w,lh){let line='';for(const ch of t){if(c.measureText(line+ch).width>w){c.fillText(line,x,y);y+=lh;line=ch}else line+=ch}c.fillText(line,x,y);return y+lh}
+$('#save').onclick=async()=>{
+  try{await document.fonts.ready}catch(e){}
+  const F=S.F,W=900,H=1500,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#7a0f16');g.addColorStop(1,'#2a0508');x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle='#e8c26a';x.lineWidth=6;x.strokeRect(24,24,W-48,H-48);x.lineWidth=1.5;x.strokeRect(40,40,W-80,H-80);
+  const f="'Shippori Mincho','Noto Serif TC','Hiragino Mincho ProN',serif";x.textAlign='center';
+  x.fillStyle='#e8c26a';x.font=`700 40px ${f}`;x.fillText('2027 開運大吉｜かずまの台湾おみくじ',W/2,110);
+  x.fillStyle=F.rk.ac;x.font=`800 230px ${f}`;x.fillText(F.rk.k,W/2,340);
+  x.fillStyle='#f6ecd6';x.font=`600 30px ${f}`;let y=wrap(x,F.rk.p[0],W/2,410,720,44);
+  x.fillStyle='#cdb98f';x.font=`500 24px ${f}`;y=wrap(x,F.rk.p[1],W/2,y+4,720,34);y+=20;
+  x.textAlign='left';CATS.forEach(cc=>{const s=F.sc[cc[0]];x.fillStyle='#f6ecd6';x.font=`700 28px ${f}`;x.fillText(`${cc[1]}（${cc[2]}）`,90,y);x.textAlign='right';x.fillText(s,W-90,y);x.textAlign='left';
+    x.fillStyle='rgba(255,255,255,.15)';x.fillRect(90,y+12,720,14);const gr=x.createLinearGradient(90,0,810,0);gr.addColorStop(0,'#d4202b');gr.addColorStop(1,'#f3d27a');x.fillStyle=gr;x.fillRect(90,y+12,720*s/100,14);y+=64});
+  y+=10;const l=F.lk;[['ラッキーカラー 幸運顏色',l.color],['ラッキーアイテム 幸運物',l.item],['ラッキーナンバー 幸運數字',[l.num,l.num]],['ラッキーフード 幸運食物',l.food],['ラッキースポット 幸運地點',l.spot]].forEach(a=>{x.fillStyle='#cdb98f';x.font=`500 22px ${f}`;x.fillText(a[0],90,y);x.fillStyle='#e8c26a';x.font=`700 28px ${f}`;x.fillText(a[1][0]+(a[1][0]==a[1][1]?'':'（'+a[1][1]+'）'),380,y);y+=46});
+  x.textAlign='center';x.fillStyle='#f6ecd6';x.font=`600 26px ${f}`;wrap(x,F.bl[0],W/2,y+30,760,38);
+  x.fillStyle='#e8c26a';x.font=`700 30px ${f}`;x.fillText('台湾から幸運を送ります！♡',W/2,H-80);
+  const a=document.createElement('a');a.download=`omikuji-2027-${F.rk.k}.png`;a.href=c.toDataURL('image/png');a.click()};
+</script>
+</body>
+</html>
